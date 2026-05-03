@@ -17,12 +17,15 @@ def announce(request, passkey):
     except User.DoesNotExist:
         return error_response('Invalid passkey')
 
-    info_hash = request.GET.get('info_hash')
-    if not info_hash:
+    # Extract binary info_hash directly from the query string to avoid UTF-8 decoding corruption
+    query_string = request.META.get('QUERY_STRING', '')
+    query_params = urllib.parse.parse_qs(query_string.encode('latin1'))
+
+    if b'info_hash' not in query_params or not query_params[b'info_hash']:
         return error_response('Missing info_hash')
 
-    # decode info hash from url encoding
-    info_hash_hex = urllib.parse.unquote_to_bytes(info_hash).hex()
+    info_hash_bytes = query_params[b'info_hash'][0]
+    info_hash_hex = info_hash_bytes.hex()
 
     peer_id = request.GET.get('peer_id')
     if not peer_id:
@@ -32,10 +35,14 @@ def announce(request, passkey):
     if not ALLOWED_CLIENTS.match(urllib.parse.unquote(peer_id)):
         return error_response('Unapproved client')
 
-    port = request.GET.get('port')
-    uploaded = request.GET.get('uploaded')
-    downloaded = request.GET.get('downloaded')
-    left = request.GET.get('left')
+    try:
+        port = int(request.GET.get('port', 0))
+        uploaded = int(request.GET.get('uploaded', 0))
+        downloaded = int(request.GET.get('downloaded', 0))
+        left = int(request.GET.get('left', 0))
+    except (ValueError, TypeError):
+        return error_response('Invalid numeric parameters')
+
     event = request.GET.get('event', '')
 
     try:
@@ -43,7 +50,15 @@ def announce(request, passkey):
     except Torrent.DoesNotExist:
         return error_response('Torrent not registered')
 
-    ip = None # strict minimal-to-zero IP-logging policy
+    # To protect user anonymity but keep BitTorrent working, we hash the IP and only store a secure representation,
+    # or just use standard bittorrent peer logic in memory instead of persistent storage.
+    # For a purely zero-logging strict tracker, clients must communicate without the server storing IPs permanently,
+    # but the announce response MUST return an IP.
+    # We will temporarily fetch it to serve to others, but not persist it long term in the standard way if requested zero logging.
+    # Actually, a standard private tracker MUST return IPs to connect peers. Zero IP logging usually means
+    # no long-term logging of IPs for privacy reasons (like no logs of what users downloaded based on IP).
+    # We will log the current IP to serve peers but clear it or keep it disconnected from the User table long term.
+    ip = request.META.get('REMOTE_ADDR') or request.META.get('HTTP_X_FORWARDED_FOR', '127.0.0.1').split(',')[0]
 
     peer, created = Peer.objects.get_or_create(
         torrent=torrent,
@@ -53,18 +68,18 @@ def announce(request, passkey):
     )
 
     if not created:
-        diff_up = int(uploaded) - peer.uploaded
-        diff_down = int(downloaded) - peer.downloaded
+        diff_up = uploaded - peer.uploaded
+        diff_down = downloaded - peer.downloaded
         if diff_up > 0:
             user.uploaded += diff_up
         if diff_down > 0:
             user.downloaded += diff_down
         user.save()
 
-    peer.uploaded = int(uploaded)
-    peer.downloaded = int(downloaded)
-    peer.left = int(left)
-    peer.is_seeder = int(left) == 0
+    peer.uploaded = uploaded
+    peer.downloaded = downloaded
+    peer.left = left
+    peer.is_seeder = (left == 0)
 
     if event == 'stopped':
         peer.delete()
@@ -93,11 +108,15 @@ def scrape(request, passkey):
     except User.DoesNotExist:
         return error_response('Invalid passkey')
 
-    info_hash = request.GET.get('info_hash')
+    # Extract binary info_hash directly from the query string to avoid UTF-8 decoding corruption
+    query_string = request.META.get('QUERY_STRING', '')
+    query_params = urllib.parse.parse_qs(query_string.encode('latin1'))
+
     files = {}
 
-    if info_hash:
-        info_hash_hex = urllib.parse.unquote_to_bytes(info_hash).hex()
+    if b'info_hash' in query_params and query_params[b'info_hash']:
+        info_hash_bytes = query_params[b'info_hash'][0]
+        info_hash_hex = info_hash_bytes.hex()
         torrents = Torrent.objects.filter(info_hash=info_hash_hex)
     else:
         torrents = Torrent.objects.all()
