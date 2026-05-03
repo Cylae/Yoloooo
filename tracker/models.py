@@ -1,6 +1,7 @@
 import uuid
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django_cryptography.fields import encrypt
 
 class User(AbstractUser):
     USER_CLASSES = (
@@ -9,7 +10,7 @@ class User(AbstractUser):
         ('MOD', 'Moderator'),
         ('ADMIN', 'Administrator'),
     )
-    passkey = models.UUIDField(default=uuid.uuid4, unique=True)
+    passkey = models.UUIDField(default=uuid.uuid4, unique=True, db_index=True)
     uploaded = models.BigIntegerField(default=0)
     downloaded = models.BigIntegerField(default=0)
     seedbonus = models.DecimalField(max_digits=10, decimal_places=2, default=0.0)
@@ -42,13 +43,13 @@ class Peer(models.Model):
     torrent = models.ForeignKey(Torrent, on_delete=models.CASCADE, related_name='peers')
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='peers')
     peer_id = models.CharField(max_length=40)
-    ip = models.GenericIPAddressField(null=True, blank=True)
+    ip = encrypt(models.GenericIPAddressField(null=True, blank=True))
     port = models.IntegerField()
     uploaded = models.BigIntegerField(default=0)
     downloaded = models.BigIntegerField(default=0)
     left = models.BigIntegerField(default=0)
-    last_action = models.DateTimeField(auto_now=True)
-    is_seeder = models.BooleanField(default=False)
+    last_action = models.DateTimeField(auto_now=True, db_index=True)
+    is_seeder = models.BooleanField(default=False, db_index=True)
 
     class Meta:
         unique_together = ('torrent', 'user', 'peer_id')

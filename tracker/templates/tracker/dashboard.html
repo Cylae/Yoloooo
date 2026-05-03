@@ -1,0 +1,54 @@
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<section id="dashboard">
+    <h2>Dashboard</h2>
+    <div class="grid">
+        <article>
+            <header>User Stats</header>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Uploaded:</strong> {{ user.uploaded }} bytes</p>
+            <p><strong>Downloaded:</strong> {{ user.downloaded }} bytes</p>
+            <p><strong>Ratio:</strong> {{ user.ratio|floatformat:2 }}</p>
+            <p><strong>Seedbonus:</strong> {{ user.seedbonus }}</p>
+        </article>
+        <article>
+            <header>Passkey Information</header>
+            <p><strong>Passkey:</strong> <code>{{ user.passkey }}</code></p>
+            <p><small>Keep this secure. Do not share it.</small></p>
+        </article>
+    </div>
+
+    <h3>Recently Uploaded Torrents</h3>
+    {% if torrents %}
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Size</th>
+                        <th scope="col">Seeders</th>
+                        <th scope="col">Leechers</th>
+                        <th scope="col">Uploader</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for torrent in torrents %}
+                    <tr>
+                        <td>{{ torrent.name }}</td>
+                        <td>{{ torrent.size }} bytes</td>
+                        <td>{{ torrent.seeders }}</td>
+                        <td>{{ torrent.leechers }}</td>
+                        <td>{{ torrent.uploader.username }}</td>
+                        <td>{{ torrent.created_at|date:"Y-m-d" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </figure>
+    {% else %}
+        <p>No torrents available.</p>
+    {% endif %}
+</section>
+{% endblock %}
