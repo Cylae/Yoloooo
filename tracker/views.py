@@ -1,4 +1,6 @@
 from django.http import HttpResponse, HttpResponseBadRequest
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_GET
 from tracker.models import User, Torrent, Peer
 import bencode
@@ -6,6 +8,11 @@ import urllib.parse
 import re
 
 ALLOWED_CLIENTS = re.compile(r'^-qB|-TR|-UT')
+
+@login_required
+def dashboard(request):
+    torrents = Torrent.objects.all().order_by('-created_at')[:20]
+    return render(request, 'tracker/dashboard.html', {'torrents': torrents})
 
 def error_response(msg):
     return HttpResponse(bencode.bencode({'failure reason': msg}), content_type='text/plain')

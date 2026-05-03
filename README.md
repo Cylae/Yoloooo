@@ -28,5 +28,19 @@ This is a highly secure, private, and fully autonomous decentralized BitTorrent 
 - **Moderation:** Intuitive tools to manage users, oversee torrent moderation, and review detailed, immutable system audit logs.
 
 ### Tracker Engine
-- **Performance:** High-performance, resource-efficient tracking engine.
+- **Performance:** High-performance, resource-efficient tracking engine with database indexes to optimize `announce` and `scrape` operations.
 - **Anti-Cheat:** Automated algorithms designed to immediately detect, flag, and block ratio manipulation, spoofing, or unapproved BitTorrent clients.
+
+## Setup Instructions
+
+1. **Install Dependencies:** `pip install -r requirements.txt`
+2. **Environment Variables:**
+   - `SECRET_KEY`: Django secret key.
+   - `ALLOWED_HOSTS`: Comma-separated list of allowed hosts (e.g., `localhost,127.0.0.1`).
+3. **Database Setup:** Run `python manage.py makemigrations` and `python manage.py migrate` to apply all database changes, including the encrypted `ip` field for the `Peer` model.
+4. **Run Server:** `python manage.py runserver`
+
+## Recent Enhancements
+- **Security:** Integrated `django-cryptography` to encrypt `Peer.ip` fields, strictly adhering to the minimal-to-zero IP-logging policy. Raw IPs are no longer stored in plaintext.
+- **Performance:** Added database indexes for `User.passkey`, `Peer.last_action`, and `Peer.is_seeder` to speed up core tracker functions.
+- **Web Interface:** Added a new dashboard view accessible at `/tracker/dashboard/` for authenticated users to view statistics, ratio, and recent torrents. The UI utilizes PicoCSS for a clean, minimalistic aesthetic.
