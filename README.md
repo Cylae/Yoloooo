@@ -28,8 +28,8 @@ On a mis le paquet pour vous offrir une expérience incroyable, que vous soyez a
 - **Contrôle d'Accès (RBAC) :** Un panel puissant où vous pouvez définir qui a le droit de faire quoi. 👑
 - **Outils de Modération :** Gérez les utilisateurs, modérez les torrents et consultez des logs d'audit détaillés pour tout garder sous contrôle. 👁️‍🗨️
 
-### 🏎️ Le Moteur du Tracker (Ça pulse !)
-- **Performances Extrêmes :** Un moteur ultra-rapide et économe en ressources, avec des index de base de données optimisés pour que les requêtes `announce` et `scrape` filent à la vitesse de la lumière ! ⚡
+### 🏎️ Le Moteur du Tracker
+- **Performances :** Un moteur rapide et économe en ressources, avec des index de base de données optimisés pour que les requêtes `announce` et `scrape` s'exécutent très rapidement. ⚡
 - **Anti-Triche Intransigeant :** Des algorithmes qui détectent, signalent et bloquent direct la manipulation de ratio, le spoofing ou les clients BitTorrent non autorisés. Pas de tricheurs chez nous ! 🚫👾
 
 ---
