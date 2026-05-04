@@ -145,6 +145,7 @@ async function seedDB() {
 }
 
 initDB();
-seedDB();
-
+// export seedDB so tests can await it. In normal boot, it runs async without blocking app boot right away,
+// but for tests we need it blocking. For tests it's better to explicitly wait for it.
 module.exports = db;
+module.exports.seedDB = seedDB;

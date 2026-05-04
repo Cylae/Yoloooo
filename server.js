@@ -17,7 +17,7 @@ app.use(helmet({
         directives: {
             defaultSrc: ["'self'"],
             scriptSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cdn.tailwindcss.com"], // Strict: No unsafe-inline
-            styleSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cdn.tailwindcss.com", "'unsafe-inline'"], // unsafe-inline style is generally needed for Tailwind CDN JIT.
+            styleSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cdn.tailwindcss.com"], // Removed unsafe-inline
             imgSrc: ["'self'", "data:"],
             connectSrc: ["'self'"],
             fontSrc: ["'self'"],
@@ -60,8 +60,11 @@ app.get('/api/health', (req, res) => {
 
 // Start Server
 if (require.main === module) {
-    app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
+    // wait for db seeding before starting
+    db.seedDB().then(() => {
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
     });
 }
 

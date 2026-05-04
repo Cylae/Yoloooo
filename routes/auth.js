@@ -6,6 +6,7 @@ const { authenticator } = require('@otplib/preset-default');
 const crypto = require('crypto');
 const rateLimit = require('express-rate-limit');
 const db = require('../database');
+const LRUStore = require('../utils/lruStore');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-jwt-key-change-in-prod';
 
@@ -13,6 +14,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-jwt-key-change-in-pro
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 10, // Limit each IP to 10 requests per windowMs
+    store: new LRUStore({ maxKeys: 10000, windowMs: 15 * 60 * 1000 }), // Cap tracked IPs to 10k to prevent OOM
     message: { error: 'Too many requests from this IP, please try again after 15 minutes' }
 });
 
