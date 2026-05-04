@@ -1,47 +1,96 @@
-# Autonomous Decentralized BitTorrent Tracker
+# 🚀 Tracker BitTorrent Décentralisé et Autonome 🚀
 
-## Overview
+Salut tout le monde ! 👋 Bienvenue sur le repo de notre super tracker BitTorrent privé, ultra sécurisé et 100% autonome. Construit avec Node.js, Express et better-sqlite3, c'est l'outil parfait pour gérer vos transferts avec un max de performance et une sécurité de fer ! 🛡️
 
-This is a highly secure, private, and fully autonomous decentralized BitTorrent tracker built using Node.js, Express, and better-sqlite3. The primary focus of this architecture is impenetrable security, zero-day resistance, and strict user anonymity, coupled with advanced anti-cheat mechanisms.
+## 🌟 Pourquoi ce projet est génial ? (Fonctionnalités Clés)
 
-## Core Functionalities
+On a mis le paquet pour vous offrir une expérience incroyable, que vous soyez admin ou utilisateur :
 
-### Core Architecture & Development
-- **Framework:** Built on Node.js and Express for a robust, scalable, and highly concurrent backend architecture.
-- **Database:** Uses `better-sqlite3` with Write-Ahead Logging (WAL) and synchronous execution for massive concurrency.
-- **Decentralization:** The decentralized infrastructure ensures the tracker remains fully autonomous and resilient against single points of failure.
-- **API & Connectivity:** A fully configurable API for external integrations, automated management, and secure sFTP access for backend file management and administrative operations.
+### 🏗️ Architecture et Développement de Fou
+- **Framework Turbo :** Propulsé par Node.js et Express, notre backend est taillé pour la vitesse et peut gérer des tonnes de requêtes en même temps sans transpirer. 🏎️💨
+- **Base de Données Robuste :** On utilise `better-sqlite3` avec le Write-Ahead Logging (WAL) pour une exécution ultra rapide et synchrone. C'est du solide ! 🧱
+- **Décentralisation au Top :** L'infrastructure garantit que le tracker reste totalement autonome. Pas de point de défaillance unique ici ! 🌐
+- **API et Connectivité Flexibles :** Une API super configurable pour vos intégrations externes, et un accès sFTP sécurisé pour les admins qui aiment gérer les fichiers en mode boss. 👔
 
-### User & Community Features
-- **Profiles:** Individual user profiles with real-time ratio and statistics tracking.
-- **Economy:** A comprehensive seedbonus/economy system.
-- **Community:** A global chatbox and structured forums.
-- **Registration:** A secure, invite-only registration system.
+### 🎉 Pour la Communauté et les Utilisateurs
+- **Profils Personnalisés :** Suivez vos ratios et vos stats en temps réel. Devenez le roi du seed ! 👑
+- **Économie Intégrée :** Gagnez des points bonus (seedbonus) et profitez d'un système économique complet. 💰
+- **Espace de Discussion :** Une chatbox mondiale et des forums super bien structurés pour échanger avec la commu'. 💬
+- **Inscription Sélect' :** Un système d'invitations sécurisé pour garder une communauté soudée et de qualité. 🎟️
 
-### Impenetrable Security & Account Management
-- **Passkey Revocation:** Self-service passkey revocation and reset mechanisms in the event of a leak.
-- **2FA:** Mandatory Two-Factor Authentication (2FA) via `otplib`.
-- **Vulnerability Protection:** Absolute protection against common and advanced web vulnerabilities (SQLi, XSS, CSRF, etc.) utilizing Helmet, Express-Rate-Limit, and LRU-Cache for DDoS mitigation.
-- **Anonymity:** A strict minimal-to-zero IP-logging policy. Password hashing is strictly handled using `argon2id`.
+### 🔒 Sécurité Impénétrable (On rigole pas avec ça !)
+- **Bouton d'Urgence :** Révocation et réinitialisation de votre passkey en un clic si vous pensez qu'il y a eu une fuite. 🚨
+- **Double Facteur (2FA) :** Authentification à deux facteurs obligatoire via `otplib` pour blinder votre compte. 🔐
+- **Bouclier Anti-Vulnérabilités :** Protection absolue contre les attaques (SQLi, XSS, CSRF, DDoS) grâce à Helmet, Express-Rate-Limit et LRU-Cache. Vous êtes à l'abri ! 🛡️
+- **Anonymat Garanti :** Une politique stricte de "zéro log IP". On protège votre identité. Et vos mots de passe ? Hachés avec amour par `argon2id`. 🕵️‍♂️
 
-### Advanced Administration Panel
-- **RBAC:** A powerful backend control panel with granular Role-Based Access Control.
-- **Moderation:** Intuitive tools to manage users, oversee torrent moderation, and review detailed, immutable system audit logs.
+### 🛠️ Panneau d'Administration de Chef
+- **Contrôle d'Accès (RBAC) :** Un panel puissant où vous pouvez définir qui a le droit de faire quoi. 👑
+- **Outils de Modération :** Gérez les utilisateurs, modérez les torrents et consultez des logs d'audit détaillés pour tout garder sous contrôle. 👁️‍🗨️
 
-### Tracker Engine
-- **Performance:** High-performance, resource-efficient tracking engine with database indexes to optimize `announce` and `scrape` operations.
-- **Anti-Cheat:** Automated algorithms designed to immediately detect, flag, and block ratio manipulation, spoofing, or unapproved BitTorrent clients.
+### 🏎️ Le Moteur du Tracker (Ça pulse !)
+- **Performances Extrêmes :** Un moteur ultra-rapide et économe en ressources, avec des index de base de données optimisés pour que les requêtes `announce` et `scrape` filent à la vitesse de la lumière ! ⚡
+- **Anti-Triche Intransigeant :** Des algorithmes qui détectent, signalent et bloquent direct la manipulation de ratio, le spoofing ou les clients BitTorrent non autorisés. Pas de tricheurs chez nous ! 🚫👾
 
-## Setup Instructions
+---
 
-1. **Install Dependencies:** `npm install`
-2. **Environment Variables:**
-   - `JWT_SECRET`: Secret key for JSON Web Tokens.
-   - `PORT`: Port the server runs on (default: 3000).
-3. **Database Setup:** The SQLite database (`tracker.db`) will automatically initialize and seed the genesis user on the first run using `better-sqlite3`.
-4. **Run Server:** `node server.js`
+## 🚀 Installation "En Un Clic" (Trop Facile !)
 
-## Recent Enhancements
-- **Security:** Integrated Argon2id for secure password hashing and strict memory-bounded rate limiting via LRU cache to prevent OOM vulnerabilities during DDoS attacks.
-- **Performance:** Added database PRAGMA optimizations (WAL, foreign keys, busy timeout) to speed up core tracker functions and handle high concurrency natively.
-- **Web Interface:** Implemented a modern, responsive interface utilizing Tailwind CSS, Chart.js for data visualization, and Express static file serving.
+Vous voulez démarrer tout de suite sans vous prendre la tête ? Utilisez notre script magique ! ✨
+
+1. Clonez ce repo.
+2. Assurez-vous d'avoir rendu le script exécutable (on l'a déjà fait normalement, mais au cas où : `chmod +x start.sh`).
+3. Lancez la magie :
+
+```bash
+./start.sh
+```
+
+C'est tout ! 🎉 Le script s'occupe d'installer les dépendances (`npm install`) et de lancer le serveur (`node server.js`). Posez-vous et prenez un café ! ☕
+
+---
+
+## 🛠️ Configuration Manuelle (Pour les curieux)
+
+Si vous préférez tout faire à la main (on respecte !), voici les étapes :
+
+### 1. Prérequis
+- Avoir Node.js et npm installés.
+
+### 2. Installation des dépendances
+```bash
+npm install
+```
+
+### 3. Variables d'Environnement
+Créez un fichier `.env` à la racine (ou définissez-les dans votre système) avec :
+- `JWT_SECRET` : Votre clé secrète super complexe pour les tokens JWT. 🔑
+- `PORT` : Le port sur lequel le serveur va tourner (par défaut, c'est 3000, tranquille). 🚪
+
+### 4. Base de Données
+Ne vous inquiétez pas pour ça ! La base de données SQLite (`tracker.db`) se crée toute seule comme une grande et initialise l'utilisateur "genesis" lors du premier lancement. Magique ! 🪄
+
+### 5. Démarrage du Serveur
+```bash
+node server.js
+```
+Et boom, c'est en ligne ! 🚀
+
+---
+
+## 📈 Les Dernières Nouveautés (Parce qu'on s'améliore tout le temps)
+
+- **Sécurité Boostée :** Intégration d'Argon2id pour le hashage des mots de passe. Limite de requêtes ultra-stricte avec cache LRU pour bloquer les attaques DDoS (adieu les OOM !). 🦾
+- **Performances Optimisées :** Ajout de PRAGMA SQLite (WAL, clés étrangères, busy timeout) pour que le tracker carbure encore plus vite et gère plein de monde en même temps. 🏎️
+- **Interface Magnifique :** Une toute nouvelle interface moderne, responsive, avec Tailwind CSS et des super graphiques Chart.js. C'est beau, c'est propre ! 🎨✨
+
+---
+
+## 🤝 Comment Contribuer ?
+
+Vous adorez le projet et vous voulez nous aider ? Vous êtes les bienvenus ! 😍
+N'hésitez pas à forker le repo, proposer des Pull Requests, ou ouvrir des issues si vous avez des super idées ou si vous trouvez un bug (mais il n'y en a pas, c'est sûr 😎).
+
+## 📜 Licence
+
+Ce projet est sous licence ISC. Faites-en bon usage ! 😉
