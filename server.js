@@ -10,14 +10,21 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const helmet = require('helmet');
+const crypto = require('crypto');
+
+// Ensure JWT_SECRET is set securely if missing
+if (!process.env.JWT_SECRET) {
+    process.env.JWT_SECRET = crypto.randomBytes(64).toString('hex');
+    console.warn('WARNING: JWT_SECRET not set in environment. Using random fallback.');
+}
 
 // Middleware
 app.use(helmet({
     contentSecurityPolicy: {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cdn.tailwindcss.com"], // Strict: No unsafe-inline
-            styleSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cdn.tailwindcss.com"], // Removed unsafe-inline
+            scriptSrc: ["'self'", "https://cdn.jsdelivr.net"],
+            styleSrc: ["'self'"],
             imgSrc: ["'self'", "data:"],
             connectSrc: ["'self'"],
             fontSrc: ["'self'"],
@@ -49,7 +56,6 @@ app.use((req, res, next) => {
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/chat', require('./routes/chat'));
-app.use('/api/forums', require('./routes/forums'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/', require('./tracker')); // /announce and /scrape
 

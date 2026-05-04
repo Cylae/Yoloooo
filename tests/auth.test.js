@@ -36,16 +36,19 @@ describe('Auth API', () => {
         expect(response.body.user).toHaveProperty('passkey');
     });
 
-    it('should login an existing user without 2FA initially', async () => {
-        // Fetch the user to clear out two_factor_secret for this test to pass without token,
-        // since our registration logic automatically generates a 2FA secret
-        db.prepare('UPDATE users SET two_factor_secret = NULL WHERE username = ?').run('testuser');
+    it('should login an existing user with valid 2FA token', async () => {
+        const { authenticator } = require('@otplib/preset-default');
+
+        // Retrieve the generated secret for testuser
+        const user = db.prepare('SELECT two_factor_secret FROM users WHERE username = ?').get('testuser');
+        const token = authenticator.generate(user.two_factor_secret);
 
         const response = await request(app)
             .post('/api/auth/login')
             .send({
                 username: 'testuser',
-                password: 'password123'
+                password: 'password123',
+                token: token
             });
 
         expect(response.status).toBe(200);
@@ -56,12 +59,25 @@ describe('Auth API', () => {
         expect(setCookieHeader[0]).toMatch(/jwt=.*HttpOnly/);
     });
 
+    it('should fail login without 2FA token', async () => {
+        const response = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'testuser',
+                password: 'password123'
+            });
+
+        expect(response.status).toBe(401);
+        expect(response.body.error).toBe('2FA token required.');
+    });
+
     it('should fail login with invalid password', async () => {
         const response = await request(app)
             .post('/api/auth/login')
             .send({
                 username: 'testuser',
-                password: 'wrongpassword'
+                password: 'wrongpassword',
+                token: '123456'
             });
 
         expect(response.status).toBe(401);

@@ -1,61 +1,61 @@
-# 🚀 Tracker BitTorrent Décentralisé et Autonome 🚀
+# 🚀 Tracker BitTorrent Décentralisé et Sécurisé
 
-Salut tout le monde ! 👋 Bienvenue sur le repo de notre super tracker BitTorrent privé, ultra sécurisé et 100% autonome. Construit avec Node.js, Express et better-sqlite3, c'est l'outil parfait pour gérer vos transferts avec un max de performance et une sécurité de fer ! 🛡️
+Bienvenue sur le dépôt de notre tracker BitTorrent privé, conçu pour offrir des performances optimales et une sécurité renforcée. Développé avec Node.js, Express et better-sqlite3, cet outil assure une gestion efficace des transferts tout en garantissant l'intégrité de l'infrastructure. 🛡️
 
-## 🌟 Pourquoi ce projet est génial ? (Fonctionnalités Clés)
+## 🌟 Fonctionnalités Clés et Architecture
 
-On a mis le paquet pour vous offrir une expérience incroyable, que vous soyez admin ou utilisateur :
+L'architecture a été pensée pour répondre aux exigences des environnements à haute concurrence :
 
-### 🏗️ Architecture et Développement de Fou
-- **Framework Turbo :** Propulsé par Node.js et Express, notre backend est taillé pour la vitesse et peut gérer des tonnes de requêtes en même temps sans transpirer. 🏎️💨
-- **Base de Données Robuste :** On utilise `better-sqlite3` avec le Write-Ahead Logging (WAL) pour une exécution ultra rapide et synchrone. C'est du solide ! 🧱
-- **Décentralisation au Top :** L'infrastructure garantit que le tracker reste totalement autonome. Pas de point de défaillance unique ici ! 🌐
-- **API et Connectivité Flexibles :** Une API super configurable pour vos intégrations externes, et un accès sFTP sécurisé pour les admins qui aiment gérer les fichiers en mode boss. 👔
+### 🏗️ Architecture et Développement
+- **Framework Performant :** Basé sur Node.js et Express, le backend est optimisé pour traiter un volume important de requêtes simultanées avec une latence minimale. ⚡
+- **Base de Données Robuste :** L'utilisation de `better-sqlite3` avec le mode Write-Ahead Logging (WAL) assure une exécution rapide et synchrone des transactions. 🧱
+- **Décentralisation :** L'infrastructure est conçue pour garantir l'autonomie totale du tracker, éliminant ainsi les points de défaillance uniques. 🌐
+- **API Extensible :** Une API structurée permet des intégrations externes facilitées, complétée par un accès sFTP sécurisé pour l'administration des fichiers. ⚙️
 
-### 🎉 Pour la Communauté et les Utilisateurs
-- **Profils Personnalisés :** Suivez vos ratios et vos stats en temps réel. Devenez le roi du seed ! 👑
-- **Économie Intégrée :** Gagnez des points bonus (seedbonus) et profitez d'un système économique complet. 💰
-- **Espace de Discussion :** Une chatbox mondiale et des forums super bien structurés pour échanger avec la commu'. 💬
-- **Inscription Sélect' :** Un système d'invitations sécurisé pour garder une communauté soudée et de qualité. 🎟️
+### 🎉 Fonctionnalités Utilisateurs
+- **Suivi des Métriques :** Tableaux de bord personnalisés pour le suivi en temps réel du ratio et des statistiques de transfert. 📊
+- **Système Économique :** Intégration d'un système de points (seedbonus) pour récompenser le maintien des fichiers en seed. 💰
+- **Communication :** Chatbox globale intégrée pour faciliter les échanges entre les membres de la plateforme. 💬
+- **Système d'Invitations :** Gestion stricte des inscriptions via un système de codes d'invitation pour maintenir la qualité de la base utilisateur. 🎟️
 
-### 🔒 Sécurité Impénétrable (On rigole pas avec ça !)
-- **Bouton d'Urgence :** Révocation et réinitialisation de votre passkey en un clic si vous pensez qu'il y a eu une fuite. 🚨
-- **Double Facteur (2FA) :** Authentification à deux facteurs obligatoire via `otplib` pour blinder votre compte. 🔐
-- **Bouclier Anti-Vulnérabilités :** Protection absolue contre les attaques (SQLi, XSS, CSRF, DDoS) grâce à Helmet, Express-Rate-Limit et LRU-Cache. Vous êtes à l'abri ! 🛡️
-- **Anonymat Garanti :** Une politique stricte de "zéro log IP". On protège votre identité. Et vos mots de passe ? Hachés avec amour par `argon2id`. 🕵️‍♂️
+### 🔒 Sécurité et Anonymat
+- **Révocation d'Urgence :** Fonctionnalité de réinitialisation immédiate du passkey en cas de compromission suspectée. 🚨
+- **Authentification Forte (2FA) :** Authentification à deux facteurs obligatoire basée sur `otplib` pour sécuriser l'accès aux comptes. 🔐
+- **Protection Contre les Menaces :** Implémentation de mesures strictes contre les attaques courantes (SQLi, XSS, CSRF, DDoS) via Helmet, Express-Rate-Limit et LRU-Cache. 🛡️
+- **Confidentialité :** Politique stricte de "zéro log IP" pour préserver l'anonymat. Les mots de passe sont hachés de manière sécurisée en utilisant `argon2id`. 🕵️‍♂️
 
-### 🛠️ Panneau d'Administration de Chef
-- **Contrôle d'Accès (RBAC) :** Un panel puissant où vous pouvez définir qui a le droit de faire quoi. 👑
-- **Outils de Modération :** Gérez les utilisateurs, modérez les torrents et consultez des logs d'audit détaillés pour tout garder sous contrôle. 👁️‍🗨️
+### 🛠️ Administration et Modération
+- **Contrôle d'Accès Basé sur les Rôles (RBAC) :** Interface d'administration permettant une gestion granulaire des permissions utilisateurs. 🛡️
+- **Outils de Gestion :** Fonctionnalités avancées pour la modération des utilisateurs et des torrents, complétées par des journaux d'audit détaillés. 👁️‍🗨️
 
-### 🏎️ Le Moteur du Tracker
-- **Performances :** Un moteur rapide et économe en ressources, avec des index de base de données optimisés pour que les requêtes `announce` et `scrape` s'exécutent très rapidement. ⚡
-- **Anti-Triche Intransigeant :** Des algorithmes qui détectent, signalent et bloquent direct la manipulation de ratio, le spoofing ou les clients BitTorrent non autorisés. Pas de tricheurs chez nous ! 🚫👾
+### 🏎️ Moteur de Tracker
+- **Optimisation des Requêtes :** Les index de la base de données sont optimisés pour garantir des temps de réponse minimaux lors des requêtes `announce` et `scrape`. ⚡
+- **Heuristiques Anti-Triche :** Algorithmes d'empreinte comportementale pour détecter et bloquer les manipulations de ratio, l'usurpation d'identité ou l'utilisation de clients non autorisés. 🚫
 
 ---
 
-## 🚀 Installation "En Un Clic" (Trop Facile !)
+## 🚀 Déploiement Automatisé
 
-Vous voulez démarrer tout de suite sans vous prendre la tête ? Utilisez notre script magique ! ✨
+Un script est fourni pour simplifier le processus de déploiement initial :
 
-1. Clonez ce repo.
-2. Assurez-vous d'avoir rendu le script exécutable (on l'a déjà fait normalement, mais au cas où : `chmod +x start.sh`).
-3. Lancez la magie :
+1. Clonez ce dépôt.
+2. Assurez-vous que le script de démarrage possède les droits d'exécution (`chmod +x start.sh`).
+3. Exécutez le script :
 
 ```bash
 ./start.sh
 ```
 
-C'est tout ! 🎉 Le script s'occupe d'installer les dépendances (`npm install`) et de lancer le serveur (`node server.js`). Posez-vous et prenez un café ! ☕
+Le script se chargera de l'installation des dépendances via `npm install` et du lancement du serveur `node server.js`.
 
 ---
 
-## 🛠️ Configuration Manuelle (Pour les curieux)
+## 🛠️ Déploiement Manuel
 
-Si vous préférez tout faire à la main (on respecte !), voici les étapes :
+Pour un contrôle complet sur le processus d'installation, suivez ces étapes :
 
 ### 1. Prérequis
-- Avoir Node.js et npm installés.
+- Node.js et npm doivent être installés sur le système.
 
 ### 2. Installation des dépendances
 ```bash
@@ -63,33 +63,24 @@ npm install
 ```
 
 ### 3. Variables d'Environnement
-Créez un fichier `.env` à la racine (ou définissez-les dans votre système) avec :
-- `JWT_SECRET` : Votre clé secrète super complexe pour les tokens JWT. 🔑
-- `PORT` : Le port sur lequel le serveur va tourner (par défaut, c'est 3000, tranquille). 🚪
+Configurez les variables suivantes dans l'environnement ou via un fichier `.env` à la racine :
+- `JWT_SECRET` : Clé cryptographique pour la signature des tokens JWT. 🔑
+- `PORT` : Port d'écoute du serveur (par défaut : 3000). 🚪
 
-### 4. Base de Données
-Ne vous inquiétez pas pour ça ! La base de données SQLite (`tracker.db`) se crée toute seule comme une grande et initialise l'utilisateur "genesis" lors du premier lancement. Magique ! 🪄
+### 4. Initialisation de la Base de Données
+La base de données SQLite (`tracker.db`) est automatiquement provisionnée lors du premier démarrage. Un utilisateur administrateur de base (Genesis) est créé à cette occasion. 🪄
 
-### 5. Démarrage du Serveur
+### 5. Lancement de l'Application
 ```bash
 node server.js
 ```
-Et boom, c'est en ligne ! 🚀
 
 ---
 
-## 📈 Les Dernières Nouveautés (Parce qu'on s'améliore tout le temps)
+## 🤝 Contribution
 
-- **Sécurité Boostée :** Intégration d'Argon2id pour le hashage des mots de passe. Limite de requêtes ultra-stricte avec cache LRU pour bloquer les attaques DDoS (adieu les OOM !). 🦾
-- **Performances Optimisées :** Ajout de PRAGMA SQLite (WAL, clés étrangères, busy timeout) pour que le tracker carbure encore plus vite et gère plein de monde en même temps. 🏎️
-- **Interface Magnifique :** Une toute nouvelle interface moderne, responsive, avec Tailwind CSS et des super graphiques Chart.js. C'est beau, c'est propre ! 🎨✨
-
----
-
-## 🤝 Comment Contribuer ?
-
-Vous adorez le projet et vous voulez nous aider ? Vous êtes les bienvenus ! 😍
-N'hésitez pas à forker le repo, proposer des Pull Requests, ou ouvrir des issues si vous avez des super idées ou si vous trouvez un bug (mais il n'y en a pas, c'est sûr 😎).
+Les contributions pour améliorer la sécurité, les performances ou ajouter de nouvelles fonctionnalités sont appréciées.
+Vous pouvez forker le dépôt, soumettre des Pull Requests ou signaler des anomalies via les issues.
 
 ## 📜 Licence
 
