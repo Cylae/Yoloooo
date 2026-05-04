@@ -198,8 +198,9 @@ router.get('/:passkey/scrape', (req, res) => {
     // Simplified scrape response
     const passkey = req.params.passkey;
     try {
-        const user = db.prepare('SELECT id FROM users WHERE passkey = ?').get(passkey);
+        const user = db.prepare('SELECT id, is_banned FROM users WHERE passkey = ?').get(passkey);
         if (!user) return sendBencodeError(res, 'Invalid passkey');
+        if (user.is_banned) return sendBencodeError(res, 'Account banned');
 
         const torrents = db.prepare('SELECT info_hash, seeders, leechers, completed FROM torrents').all();
 

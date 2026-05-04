@@ -40,6 +40,12 @@ router.post('/users/:id/ban', authenticateJWT, requireAdminOrMod, (req, res) => 
     const targetId = req.params.id;
     const { reason } = req.body;
     try {
+        const targetUser = db.prepare('SELECT role FROM users WHERE id = ?').get(targetId);
+        if (!targetUser) return res.status(404).json({ error: 'User not found' });
+        if (targetUser.role === 'Admin' && req.user.role !== 'Admin') {
+            return res.status(403).json({ error: 'Moderators cannot ban Admins.' });
+        }
+
         db.prepare('UPDATE users SET is_banned = 1 WHERE id = ?').run(targetId);
         logAction(req.user.id, 'BAN_USER', targetId, reason || 'No reason provided');
         res.json({ message: 'User banned successfully' });
@@ -53,6 +59,12 @@ router.post('/users/:id/warn', authenticateJWT, requireAdminOrMod, (req, res) =>
     const targetId = req.params.id;
     const { reason } = req.body;
     try {
+        const targetUser = db.prepare('SELECT role FROM users WHERE id = ?').get(targetId);
+        if (!targetUser) return res.status(404).json({ error: 'User not found' });
+        if (targetUser.role === 'Admin' && req.user.role !== 'Admin') {
+            return res.status(403).json({ error: 'Moderators cannot warn Admins.' });
+        }
+
         db.prepare('UPDATE users SET warnings = warnings + 1 WHERE id = ?').run(targetId);
         logAction(req.user.id, 'WARN_USER', targetId, reason || 'No reason provided');
         res.json({ message: 'User warned successfully' });

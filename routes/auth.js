@@ -97,15 +97,16 @@ router.post('/login', async (req, res) => {
         const match = await argon2.verify(user.password_hash, password);
         if (!match) return res.status(401).json({ error: 'Invalid username or password.' });
 
-        // Check 2FA if the user has it enabled
-        if (user.two_factor_secret) {
-            if (!token) {
-                return res.status(401).json({ error: '2FA token required.' });
-            }
-            const isValid2FA = authenticator.check(token, user.two_factor_secret);
-            if (!isValid2FA) {
-                return res.status(401).json({ error: 'Invalid 2FA token.' });
-            }
+        // Enforce 2FA on all logins
+        if (!user.two_factor_secret) {
+            return res.status(500).json({ error: 'Account misconfiguration: 2FA secret missing.' });
+        }
+        if (!token) {
+            return res.status(401).json({ error: '2FA token required.' });
+        }
+        const isValid2FA = authenticator.check(token, user.two_factor_secret);
+        if (!isValid2FA) {
+            return res.status(401).json({ error: 'Invalid 2FA token.' });
         }
 
         // Generate JWT with token_version for instant invalidation

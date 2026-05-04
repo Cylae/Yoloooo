@@ -4,13 +4,14 @@ const { LRUCache } = require('lru-cache');
 // Prevents OOM by naturally evicting oldest tracked IPs when hitting the cap.
 class LRUStore {
     constructor(options) {
+        this.windowMs = options.windowMs;
         this.cache = new LRUCache({ max: options.maxKeys || 10000, ttl: options.windowMs });
     }
 
     async increment(key) {
         const hits = (this.cache.get(key) || 0) + 1;
         this.cache.set(key, hits);
-        return { totalHits: hits, resetTime: new Date(Date.now() + this.cache.ttl) };
+        return { totalHits: hits, resetTime: new Date(Date.now() + this.windowMs) };
     }
 
     async decrement(key) {

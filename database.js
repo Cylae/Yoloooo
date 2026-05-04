@@ -76,26 +76,6 @@ function initDB() {
         FOREIGN KEY(invitee_id) REFERENCES users(id)
     )`);
 
-    // Forums - Topics
-    db.exec(`CREATE TABLE IF NOT EXISTS forum_topics (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT NOT NULL,
-        creator_id INTEGER NOT NULL,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY(creator_id) REFERENCES users(id)
-    )`);
-
-    // Forums - Posts
-    db.exec(`CREATE TABLE IF NOT EXISTS forum_posts (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        topic_id INTEGER NOT NULL,
-        author_id INTEGER NOT NULL,
-        content TEXT NOT NULL,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY(topic_id) REFERENCES forum_topics(id),
-        FOREIGN KEY(author_id) REFERENCES users(id)
-    )`);
-
     // Chat
     db.exec(`CREATE TABLE IF NOT EXISTS chat_messages (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -124,16 +104,18 @@ async function seedDB() {
     if (!row) {
         const argon2 = require('argon2');
         const crypto = require('crypto');
+        const { authenticator } = require('@otplib/preset-default');
 
         try {
             const passwordHash = await argon2.hash('adminpassword');
             const passkey = crypto.randomBytes(16).toString('hex');
+            const twoFactorSecret = authenticator.generateSecret();
 
-            db.prepare(`INSERT INTO users (id, username, password_hash, passkey, role, user_class)
-                    VALUES (1, 'SystemAdmin', ?, ?, 'Admin', 'VIP')`)
-               .run(passwordHash, passkey);
+            db.prepare(`INSERT INTO users (id, username, password_hash, passkey, two_factor_secret, role, user_class)
+                    VALUES (1, 'SystemAdmin', ?, ?, ?, 'Admin', 'VIP')`)
+               .run(passwordHash, passkey, twoFactorSecret);
 
-            console.log('Genesis user created.');
+            console.log(`Genesis user created. 2FA Secret: ${twoFactorSecret}`);
 
             db.prepare("INSERT INTO invites (invite_code, inviter_id, is_used) VALUES ('genesis-invite', 1, 0)").run();
             console.log('Genesis invite code created: genesis-invite');
